@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  presale:
+    image: spl_token_transfer_image
+    container_name: spl_token_transfer_container
+    volumes:
+      - ./:/workspace
+      - ~/.config/solana:/root/.config/solana
+    working_dir: /workspace
+    command: sh init_solana_commands.sh
+    tty: true
+    stdin_open: true
